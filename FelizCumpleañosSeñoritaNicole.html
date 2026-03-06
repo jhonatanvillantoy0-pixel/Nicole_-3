@@ -1,0 +1,220 @@
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sorpresa para Nicole</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ffd6e0,#ffe8ec);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+height:100vh;
+overflow:hidden;
+text-align:center;
+}
+
+button{
+padding:16px 35px;
+font-size:20px;
+border:none;
+border-radius:12px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+box-shadow:0 6px 15px rgba(0,0,0,0.2);
+}
+
+#sobre{
+width:260px;
+height:160px;
+background:#ff8fab;
+position:relative;
+display:none;
+margin-top:20px;
+}
+
+#tapa{
+position:absolute;
+top:0;
+width:0;
+height:0;
+border-left:130px solid transparent;
+border-right:130px solid transparent;
+border-bottom:90px solid #ff758f;
+transform-origin:top;
+transition:1.2s;
+}
+
+.carta{
+position:absolute;
+top:20px;
+left:10px;
+width:240px;
+height:200px;
+background:white;
+padding:15px;
+box-sizing:border-box;
+transform:translateY(60px);
+opacity:0;
+transition:1.2s;
+font-size:15px;
+border-radius:10px;
+overflow:auto;
+line-height:1.4;
+}
+
+.fotos{
+display:none;
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+.fotos img{
+width:160px;
+border-radius:12px;
+position:absolute;
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+.f1{top:12%;left:5%;transform:rotate(-8deg);}
+.f2{top:12%;right:5%;transform:rotate(8deg);}
+.f3{bottom:10%;left:12%;transform:rotate(-6deg);}
+.f4{bottom:10%;right:12%;transform:rotate(6deg);}
+
+.corazon{
+position:absolute;
+color:#ff4d6d;
+font-size:18px;
+animation:subir 4s linear infinite;
+}
+
+@keyframes subir{
+from{transform:translateY(100vh);opacity:1;}
+to{transform:translateY(-100px);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<button onclick="abrir()">Abrir sorpresa ❤️</button>
+
+<div id="sobre">
+
+<div id="tapa"></div>
+
+<div class="carta">
+<span id="texto"></span>
+</div>
+
+</div>
+
+<div class="fotos" id="fotos">
+
+<img src="foto1.jpg" class="f1">
+<img src="foto2.jpg" class="f2">
+<img src="foto3.jpg" class="f3">
+<img src="foto4.jpg" class="f4">
+
+</div>
+
+<script>
+
+let mensaje=`Ummm, Nicole, loquita....
+
+Te deseo feliz cumpleaños en primer lugar
+algo sincero y bonito, quiero que la pases
+muy bien en este día tan bonito, el día que 
+el mundo dio vida a una loca extraordinaria,
+eres una persona muy bella y encantadora, 
+eres una persona inefable, de mis ojos 
+veo una chica increíble, la silueta de
+alguien con luminiscencia, derrochas 
+ternura y la ves una fluidez tan 
+cómoda que me provoca a diario querer
+estar entre tus brazos, sintiendo los
+latidos de tu corazón, eres muy buena en
+lo que haces y piensas, tu personalidad es
+única y perfecta.
+
+Es muy lindo tener a alguien como tú en mi
+vida, porque me sacas sonrisas aún estando 
+lejos de mi ❤️`;
+
+function abrir(){
+
+document.getElementById("sobre").style.display="block";
+
+setTimeout(()=>{
+document.getElementById("tapa").style.transform="rotateX(180deg)";
+},800);
+
+setTimeout(()=>{
+let carta=document.querySelector(".carta");
+carta.style.transform="translateY(-120px)";
+carta.style.opacity="1";
+escribirTexto();
+},1500);
+
+setTimeout(()=>{
+document.getElementById("fotos").style.display="block";
+},4500);
+
+corazones();
+
+}
+
+function escribirTexto(){
+
+let i=0;
+
+function escribir(){
+
+if(i<mensaje.length){
+document.getElementById("texto").innerHTML+=mensaje.charAt(i);
+i++;
+setTimeout(escribir,35);
+}
+
+}
+
+escribir();
+
+}
+
+function corazones(){
+
+setInterval(()=>{
+
+let corazon=document.createElement("div");
+corazon.classList.add("corazon");
+corazon.innerHTML="❤";
+
+corazon.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(corazon);
+
+setTimeout(()=>{
+corazon.remove();
+},4000);
+
+},400);
+
+}
+
+</script>
+
+</body>
+</html>
